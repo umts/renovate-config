@@ -7,7 +7,7 @@ pipeline {
   }
 
   options {
-    disableConcurrentBuilds(abortPrevious: true)
+    disableConcurrentBuilds()
     timeout(time: 1, unit: 'HOURS')
     buildDiscarder(logRotator(numToKeepStr: '10', artifactNumToKeepStr: ''))
     ansiColor('xterm')
