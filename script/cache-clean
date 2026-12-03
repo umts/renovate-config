@@ -1,0 +1,16 @@
+#!/bin/bash
+
+set -euxo pipefail
+
+CACHE_DIR="/tmp/renovate/cache"
+MARKER="$CACHE_DIR/.last-cleanup"
+
+# No marker, or marker modified more than 7 days ago
+if [ ! -f "$MARKER" ] || [ -n "$(find "$MARKER" -mmin +10080 -print)" ]; then
+  echo "Performing weekly cache clean-up"
+
+  rm -rf "$CACHE_DIR"/others/*
+
+  mkdir -p "$CACHE_DIR"
+  touch "$MARKER"
+fi
