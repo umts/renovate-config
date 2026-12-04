@@ -7,7 +7,7 @@ pipeline {
   }
 
   options {
-    disableConcurrentBuilds(abortPrevious: true)
+    disableConcurrentBuilds()
     timeout(time: 1, unit: 'HOURS')
     buildDiscarder(logRotator(numToKeepStr: '10', artifactNumToKeepStr: ''))
     ansiColor('xterm')
@@ -32,6 +32,7 @@ pipeline {
             --user=root:root
             --volume="${env.WORKSPACE}/.renovate-tmp:/tmp/renovate"
             --volume="${env.WORKSPACE}/config.js:/usr/src/app/config.js"
+            --volume="${env.WORKSPACE}/script/cache-clean:/usr/local/bin/cache-clean"
           """
         }
       }
@@ -39,6 +40,7 @@ pipeline {
         LOG_LEVEL = 'debug'
       }
       steps {
+        sh '/usr/local/bin/cache-clean'
         withCredentials([usernamePassword(credentialsId: 'umts-renovate-app-key',
                          usernameVariable: 'GITHUB_APP',
                          passwordVariable: 'RENOVATE_TOKEN')]) {
