@@ -1,1 +1,1 @@
-FROM renovate/renovate:45.54.0@sha256:0e6d2c69e4c0d6c6abfa5912bd50034d7a44a8ca75f188719b975b03c88b1e3c
+FROM renovate/renovate:45.54.1@sha256:b58e539b0be3e1f1189aabcb1157f1ab45a63f94318970fd1b59646dfa555c15
